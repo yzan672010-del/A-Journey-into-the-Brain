@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة إلى الدماغ البشري</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a7a4a;
+    --primary-light: #2da866;
+    --primary-pale: #e8f7ef;
+    --secondary: #1b5e8c;
+    --secondary-light: #2980b9;
+    --secondary-pale: #e8f2fa;
+    --accent: #f39c12;
+    --accent-light: #f9ca24;
+    --danger: #e74c3c;
+    --success: #27ae60;
+    --white: #ffffff;
+    --gray-50: #f8fafb;
+    --gray-100: #eef1f4;
+    --gray-200: #dde3e9;
+    --gray-600: #6b7a8d;
+    --text: #1a2332;
+    --text-light: #4a5568;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-lg: 0 16px 50px rgba(0,0,0,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #e8f7ef 0%, #e8f2fa 50%, #fff9e6 100%);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--primary-pale);
+    padding: 10px 20px; display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 2px 16px rgba(26,122,74,0.08);
+  }
+  .progress-label { font-size: 13px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+  .progress-bar-wrap { flex: 1; height: 10px; background: var(--gray-100); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 99px; transition: width 0.6s cubic-bezier(.4,0,.2,1); }
+  .progress-pct { font-size: 13px; font-weight: 800; color: var(--primary); min-width: 36px; text-align: left; }
+  .score-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: white; font-size: 14px; font-weight: 700; padding: 6px 16px; border-radius: 99px; }
+
+  .container { max-width: 880px; margin: 0 auto; padding: 90px 20px 40px; }
+
+  .slide { display: none; animation: fadeIn 0.5s ease; }
+  .slide.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: var(--white); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-md); margin-bottom: 24px; border: 1.5px solid rgba(26,122,74,0.07); }
+
+  /* MASCOT */
+  .mascot-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: linear-gradient(135deg, #e8f7ef, #e8f2fa);
+    border-radius: var(--radius); padding: 16px 20px;
+    margin-bottom: 24px; border: 1.5px solid rgba(26,122,74,0.12);
+  }
+  .mascot-avatar {
+    width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+    flex-shrink: 0; border: 3px solid var(--primary-light);
+    box-shadow: 0 4px 12px rgba(26,122,74,0.2); background: #e8f7ef;
+    display: flex; align-items: center; justify-content: center; font-size: 44px;
+    overflow: hidden;
+  }
+  .mascot-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .mascot-bubble {
+    background: white; border-radius: var(--radius); padding: 14px 18px;
+    font-size: 15px; line-height: 1.7; color: var(--text);
+    box-shadow: var(--shadow); position: relative; flex: 1;
+  }
+  .mascot-bubble::before {
+    content: ''; position: absolute; right: -10px; top: 22px;
+    width: 0; height: 0; border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent; border-left: 10px solid white;
+  }
+  .mascot-name { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+  .slide-title { font-size: 28px; font-weight: 900; color: var(--primary); margin-bottom: 8px; line-height: 1.3; }
+  .slide-subtitle { font-size: 15px; color: var(--text-light); margin-bottom: 24px; font-weight: 400; }
+  .section-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-pale); color: var(--primary); font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 99px; margin-bottom: 16px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 99px; font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: all 0.25s ease; text-decoration: none; }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; box-shadow: 0 4px 16px rgba(26,122,74,0.3); }
+  .btn-secondary { background: var(--white); color: var(--primary); border: 2px solid var(--primary); }
+  .btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: white; box-shadow: 0 4px 16px rgba(243,156,18,0.3); }
+
+  /* LOCKED NEXT BUTTON */
+  .btn-locked {
+    background: var(--gray-100) !important; color: var(--gray-600) !important;
+    box-shadow: none !important; cursor: not-allowed !important;
+    border: 2px dashed var(--gray-200) !important; transform: none !important;
+  }
+  .btn-locked:hover { transform: none !important; box-shadow: none !important; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; flex-wrap: wrap; gap: 12px; }
+
+  .input-field { width: 100%; padding: 15px 20px; border: 2.5px solid var(--gray-200); border-radius: var(--radius); font-family: 'Cairo', sans-serif; font-size: 17px; color: var(--text); background: var(--gray-50); transition: border-color 0.2s; outline: none; text-align: right; }
+  .input-field:focus { border-color: var(--primary); background: white; }
+
+  /* OBJECTIVES LAYOUT - 2 columns */
+  .objectives-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 640px) { .objectives-layout { grid-template-columns: 1fr; } .obj-video-col { order: -1; } }
+
+  .obj-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .obj-item { display: flex; align-items: center; gap: 14px; background: var(--gray-50); border-radius: var(--radius-sm); padding: 14px 18px; border-right: 4px solid var(--primary); font-size: 15px; font-weight: 500; transition: all 0.2s; }
+  .obj-item:hover { background: var(--primary-pale); transform: translateX(-4px); }
+  .obj-icon { font-size: 24px; flex-shrink: 0; }
+
+  .mcq-options { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+  .mcq-option { padding: 14px 20px; border: 2.5px solid var(--gray-200); border-radius: var(--radius-sm); cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 600; text-align: right; background: white; transition: all 0.2s; display: flex; align-items: center; gap: 12px; color: var(--text); }
+  .mcq-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-pale); }
+  .mcq-option.correct { border-color: var(--success); background: #eafaf1; color: var(--success); }
+  .mcq-option.wrong { border-color: var(--danger); background: #fdf2f2; color: var(--danger); }
+  .mcq-option:disabled { cursor: default; }
+  .option-marker { width: 30px; height: 30px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+
+  .feedback-box { padding: 14px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; margin-top: 14px; display: none; animation: fadeIn 0.3s ease; line-height: 1.6; }
+  .feedback-box.correct { background: #eafaf1; color: #1a7a4a; border: 1.5px solid #a9dfbf; }
+  .feedback-box.wrong { background: #fdf2f2; color: #c0392b; border: 1.5px solid #f1948a; }
+
+  .memory-words { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 20px 0; }
+  .memory-word { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; padding: 12px 24px; border-radius: var(--radius-sm); font-size: 18px; font-weight: 700; box-shadow: var(--shadow); }
+
+  .memory-input-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 16px 0; }
+  .memory-input { padding: 10px 14px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); font-family: 'Cairo', sans-serif; font-size: 14px; text-align: center; outline: none; transition: border-color 0.2s; }
+  .memory-input:focus { border-color: var(--primary); }
+
+  .strategy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+  .strategy-card { background: white; border: 2.5px solid var(--gray-200); border-radius: var(--radius); padding: 20px; text-align: center; cursor: pointer; transition: all 0.25s ease; box-shadow: var(--shadow); }
+  .strategy-card:hover, .strategy-card.active { border-color: var(--primary); background: var(--primary-pale); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .strategy-icon { font-size: 40px; margin-bottom: 10px; }
+  .strategy-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .strategy-desc { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+  .tip-card { background: white; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border-top: 4px solid var(--primary); transition: all 0.2s; cursor: pointer; }
+  .tip-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .tip-icon { font-size: 32px; margin-bottom: 8px; }
+  .tip-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .tip-text { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+  .hero { text-align: center; padding: 20px 0 30px; }
+  .hero-emoji { font-size: 80px; display: block; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero-title { font-size: 34px; font-weight: 900; color: var(--primary); line-height: 1.3; margin-bottom: 12px; }
+  .hero-subtitle { font-size: 17px; color: var(--text-light); margin-bottom: 30px; }
+
+  .title-image-wrap { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); margin-bottom: 28px; }
+  .title-image-wrap img { width: 100%; height: auto; display: block; }
+  .video-wrap { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); background: #000; margin-bottom: 20px; }
+  .video-wrap video { width: 100%; display: block; }
+  .info-image-wrap { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 20px; }
+  .info-image-wrap img { width: 100%; height: auto; display: block; }
+
+  .story-box { background: linear-gradient(135deg, #fff9e6, #fff3cd); border-radius: var(--radius); padding: 24px; border-right: 4px solid var(--accent); margin-bottom: 20px; line-height: 1.8; font-size: 15px; }
+  .story-title { font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+  .summary-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--gray-50); border-radius: var(--radius-sm); margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+
+  .certificate {
+    position: relative;
+    background: linear-gradient(160deg, #0d3b26 0%, #1a7a4a 40%, #1b5e8c 100%);
+    border: 4px solid #f9ca24;
+    border-radius: var(--radius-lg);
+    padding: 40px 36px 32px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  /* decorative corner circles */
+  .certificate::before, .certificate::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .certificate::before { width: 260px; height: 260px; background: #fff; top: -80px; right: -80px; }
+  .certificate::after  { width: 200px; height: 200px; background: #f9ca24; bottom: -60px; left: -60px; }
+  .cert-uni-logo {
+    width: 70px; height: 70px; object-fit: contain;
+    margin: 0 auto 12px; display: block;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+  }
+  .cert-uni-logo-fallback {
+    font-size: 44px; display: block; margin-bottom: 10px;
+  }
+  .cert-ribbon {
+    display: inline-block;
+    background: #f9ca24;
+    color: #0d3b26;
+    font-size: 11px; font-weight: 900;
+    letter-spacing: 3px;
+    padding: 5px 20px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .cert-stars { font-size: 28px; margin-bottom: 10px; }
+  .cert-title { font-size: 13px; color: rgba(255,255,255,0.7); letter-spacing: 2px; font-weight: 600; margin-bottom: 8px; }
+  .cert-name { font-size: 36px; font-weight: 900; color: #f9ca24; margin-bottom: 8px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .cert-lesson { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.9); margin-bottom: 16px; line-height: 1.6; }
+  .cert-message { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 16px; }
+  .cert-badge { font-size: 48px; display: block; }
+  .cert-score-box {
+    display: inline-block;
+    background: rgba(249,202,36,0.18);
+    border: 2px solid rgba(249,202,36,0.5);
+    border-radius: 12px;
+    padding: 8px 28px;
+    margin: 10px auto;
+    font-size: 20px; font-weight: 900; color: #f9ca24;
+  }
+  .cert-date { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 14px; }
+  .cert-omani-bar { height: 4px; background: linear-gradient(90deg, #008000, #ffffff, #ff0000); border-radius: 3px; margin-bottom: 20px; opacity: 0.7; }
+
+  .timer-display { font-size: 36px; font-weight: 900; color: var(--primary); text-align: center; margin: 10px 0; }
+
+  .tf-row { display: flex; gap: 16px; justify-content: center; margin: 20px 0; }
+  .tf-btn { flex: 1; max-width: 160px; padding: 16px; border: 2.5px solid var(--gray-200); border-radius: var(--radius); font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; background: white; transition: all 0.2s; }
+  .tf-btn:hover:not(:disabled) { transform: scale(1.04); }
+  .tf-btn.correct { border-color: var(--success); background: #eafaf1; color: var(--success); }
+  .tf-btn.wrong { border-color: var(--danger); background: #fdf2f2; color: var(--danger); }
+  .tf-btn:disabled { cursor: default; }
+
+  .omani-bar { height: 5px; background: linear-gradient(90deg, #008000, #ffffff, #ff0000); border-radius: 3px; margin-bottom: 24px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--danger); color: white; padding: 14px 28px; border-radius: 99px; font-size: 15px; font-weight: 700; box-shadow: var(--shadow-lg); z-index: 9998; transition: transform 0.35s cubic-bezier(.4,0,.2,1); pointer-events: none; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* READ ALOUD */
+  .read-aloud-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #8e44ad, #9b59b6); color: white; border: none; border-radius: 99px; padding: 12px 24px; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(142,68,173,0.3); transition: all 0.25s ease; margin-bottom: 16px; }
+  .read-aloud-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(142,68,173,0.4); }
+  .read-aloud-btn.playing { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+  /* STRATEGY APPLY */
+  .strategy-apply-box { background: var(--secondary-pale); border-radius: var(--radius-sm); padding: 18px; margin-top: 16px; border: 1.5px solid rgba(27,94,140,0.15); }
+  .selected-strategy-label { font-size: 14px; font-weight: 700; color: var(--secondary); margin-bottom: 10px; }
+  .apply-textarea { width: 100%; min-height: 80px; padding: 12px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); font-family: 'Cairo', sans-serif; font-size: 14px; resize: vertical; outline: none; text-align: right; transition: border-color 0.2s; }
+  .apply-textarea:focus { border-color: var(--secondary); }
+
+  /* CONFETTI */
+  .confetti-container { position: fixed; top:0; left:0; right:0; bottom:0; pointer-events: none; z-index: 9999; }
+  .confetti-piece { position: absolute; width: 10px; height: 10px; border-radius: 2px; animation: confettiFall 3s linear forwards; }
+  @keyframes confettiFall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    .card { padding: 22px 18px; }
+    .hero-title { font-size: 24px; }
+    .slide-title { font-size: 22px; }
+    .strategy-grid { grid-template-columns: 1fr 1fr; }
+    .tips-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ===== PRINT REPORT ===== */
+  #printReport { display: none; }
+
+  @media print {
+    body > *:not(#printReport) { display: none !important; }
+    #printReport {
+      display: block !important;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl; padding: 32px;
+      background: white; color: #1a2332;
+    }
+    .top-bar, .confetti-container, .toast { display: none !important; }
+  }
+
+  .pr-header { text-align: center; border-bottom: 3px solid #1a7a4a; padding-bottom: 20px; margin-bottom: 24px; }
+  .pr-logo { font-size: 50px; margin-bottom: 8px; }
+  .pr-main-title { font-size: 24px; font-weight: 900; color: #1a7a4a; }
+  .pr-lesson-name { font-size: 14px; color: #666; margin-top: 4px; }
+  .pr-date { font-size: 12px; color: #999; margin-top: 4px; }
+  .pr-section { margin-bottom: 22px; }
+  .pr-section-title { font-size: 16px; font-weight: 700; color: #1b5e8c; border-right: 4px solid #1a7a4a; padding-right: 10px; margin-bottom: 14px; }
+  .pr-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pr-info-box { background: #f8fafb; border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+  .pr-info-label { font-weight: 700; color: #1a7a4a; font-size: 12px; margin-bottom: 4px; }
+  .pr-info-val { font-size: 16px; font-weight: 700; }
+  .pr-answer-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 13px; }
+  .pr-answer-q { flex: 1; }
+  .pr-answer-a { font-weight: 700; }
+  .pr-correct { color: #27ae60; }
+  .pr-wrong { color: #e74c3c; }
+  .pr-cert { border: 2px solid #1a7a4a; border-radius: 16px; padding: 30px; text-align: center; margin-top: 20px; background: linear-gradient(135deg, rgba(26,122,74,0.03), rgba(27,94,140,0.03)); }
+  .pr-cert-title { font-size: 12px; color: #999; letter-spacing: 2px; margin-bottom: 8px; }
+  .pr-cert-name { font-size: 28px; font-weight: 900; color: #1a7a4a; margin-bottom: 8px; }
+  .pr-cert-score { font-size: 44px; font-weight: 900; color: #1a7a4a; margin: 8px 0; }
+  .pr-cert-msg { font-size: 14px; color: #444; line-height: 1.7; margin-top: 12px; }
+  .pr-flag { margin-top: 16px; font-size: 13px; color: #999; }
+
+  /* ===== UNIVERSITY HEADER BAR ===== */
+  .uni-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    background: linear-gradient(135deg, #0d3b26 0%, #1a7a4a 60%, #0d3b26 100%);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    border-bottom: 3px solid rgba(255,255,255,0.12);
+    min-height: 56px;
+  }
+
+  /* Right slot: university name text */
+  .uni-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.4;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .uni-name span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+  }
+
+  /* Center: logo slot */
+  .uni-logo-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+  .uni-logo-slot img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    opacity: 1;
+  }
+  /* Placeholder shown when no logo image is uploaded yet */
+  .uni-logo-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px dashed rgba(255,255,255,0.35);
+    border-radius: 10px;
+    padding: 6px 18px;
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .uni-logo-placeholder:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* Left slot: lesson title pill */
+  .uni-lesson-tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+  }
+
+  /* Push progress bar down to sit below BOTH bars */
+  .top-bar {
+    top: 56px !important;
+  }
+  .container {
+    padding-top: 138px !important;   /* 56px uni-header + 52px top-bar + gap */
+  }
+
+  @media (max-width: 600px) {
+    .uni-header { padding: 6px 14px; min-height: 48px; }
+    .uni-name { font-size: 12px; }
+    .uni-lesson-tag { display: none; }
+    .uni-logo-slot img { height: 32px; }
+    .top-bar { top: 48px !important; }
+    .container { padding-top: 122px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- UNIVERSITY HEADER BAR -->
+<div class="uni-header">
+
+  <!-- يمين: اسم الجامعة / المؤسسة — عدّل النص حسب رغبتك -->
+  <div class="uni-name">
+الجامعة العربية المفتوحة
+    <span>كلية التربية</span>
+  </div>
+
+  <!-- وسط: شعار الجامعة — ضع ملف الشعار بجانب الصفحة وغيّر "logo.png" -->
+  <div class="uni-logo-slot">
+    <img src="TOOLS/Sultan_Qaboos_University_Logo.png" alt="شعار الجامعة"
+         onerror="this.style.display='none'; document.getElementById('logoPh').style.display='flex';">
+    <div class="uni-logo-placeholder" id="logoPh" style="display:none;">
+      🏛️ ضع شعار جامعتك هنا
+    </div>
+  </div>
+
+  <!-- يسار: عنوان الدرس -->
+  <div class="uni-lesson-tag">🧠 رحلة إلى الدماغ البشري</div>
+
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span class="progress-label">🧠 تقدمك</span>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+  <span class="progress-pct" id="progressPct">0%</span>
+  <div class="score-badge" id="scoreBadge">⭐ 0</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🔒 أجب على الأسئلة أولاً للمتابعة!</div>
+
+<!--
+  ======================================================
+  🔊 ملفات الصوت — غيّر اسم الملف فقط (بجانب صفحة HTML)
+  ======================================================
+-->
+<!-- صوت زر البداية (مخفي) -->
+<audio id="startAudio" src="TOOLS/START.mp4" preload="auto"></audio>
+
+<!-- أصوات الإجابة الصحيحة (مخفية) — 3 ملفات يتم الاختيار بينها عشوائياً -->
+<audio id="correctAudio1" src="TOOLS/SUPPORT.mp4" preload="auto"></audio>
+<audio id="correctAudio2" src="TOOLS/Suppor1.mp4" preload="auto"></audio>
+<audio id="correctAudio3" src="TOOLS/Support2.mp4" preload="auto"></audio>
+
+<!-- أصوات الإجابة الخاطئة (مخفية) — 3 ملفات يتم الاختيار بينها عشوائياً -->
+<audio id="wrongAudio1" src="TOOLS/wrong1.mp4" preload="auto"></audio>
+<audio id="wrongAudio2" src="TOOLS/wrong2.mp4" preload="auto"></audio>
+<audio id="wrongAudio3" src="TOOLS/wrong3.mp4" preload="auto"></audio>
+
+<!-- أصوات النصائح (مخفية) — صوت مخصص لكل نصيحة — غيّر الأسماء -->
+<audio id="tipAudio0" src="tip_sleep.mp3"    preload="auto"></audio>
+<audio id="tipAudio1" src="tip_sport.mp3"    preload="auto"></audio>
+<audio id="tipAudio2" src="tip_water.mp3"    preload="auto"></audio>
+<audio id="tipAudio3" src="tip_focus.mp3"    preload="auto"></audio>
+<audio id="tipAudio4" src="tip_food.mp3"     preload="auto"></audio>
+<audio id="tipAudio5" src="tip_pomodoro.mp3" preload="auto"></audio>
+
+<!-- صوت القراءة الصوتية موجود داخل الشريحة 7 مباشرةً -->
+
+<!-- PRINT REPORT (hidden until print) -->
+<div id="printReport">
+  <div class="pr-header">
+    <div class="pr-logo">🧠</div>
+    <div class="pr-main-title">تقرير إتمام الدرس التفاعلي</div>
+    <div class="pr-lesson-name">رحلة إلى الدماغ البشري: كيف نتعلم ونتذكر</div>
+    <div class="pr-date" id="pr-date"></div>
+  </div>
+
+  <div class="pr-section">
+    <div class="pr-section-title">📋 معلومات الطالب</div>
+    <div class="pr-info-grid">
+      <div class="pr-info-box"><div class="pr-info-label">الاسم</div><div class="pr-info-val" id="pr-name"></div></div>
+      <div class="pr-info-box"><div class="pr-info-label">المستوى</div><div class="pr-info-val" id="pr-level"></div></div>
+      <div class="pr-info-box"><div class="pr-info-label">النقاط الإجمالية</div><div class="pr-info-val" id="pr-score"></div></div>
+    </div>
+  </div>
+
+  <div class="pr-section">
+    <div class="pr-section-title">✅ نتائج الأسئلة والأنشطة</div>
+    <div id="pr-answers"></div>
+  </div>
+
+  <div class="pr-section">
+    <div class="pr-section-title">🎯 الاستراتيجية المختارة وتطبيقها</div>
+    <div id="pr-strategy" style="background:#f8fafb; border-radius:10px; padding:14px; font-size:14px; line-height:1.7;"></div>
+  </div>
+
+  <div class="pr-cert">
+    <div class="pr-cert-title">⭐ شهادة إتمام ⭐</div>
+    <div style="font-size:13px; color:#666; margin-bottom:6px;">يُشهد بأن الطالب/الطالبة</div>
+    <div class="pr-cert-name" id="pr-cert-name"></div>
+    <div style="font-size:14px; color:#444; margin-bottom:8px;">أتم بنجاح درس: <strong>رحلة إلى الدماغ البشري</strong></div>
+    <div class="pr-cert-score" id="pr-cert-score"></div>
+    <div style="font-size:13px; color:#666;">نقطة إجمالية</div>
+    <div class="pr-cert-msg" id="pr-cert-msg"></div>
+    <div class="pr-flag">🇴🇲 سلطنة عُمان — رحلة التعلم الذكي</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="container">
+
+<!-- SLIDE 1: START -->
+<div class="slide active" id="slide-1">
+  <div class="omani-bar"></div>
+  <div class="card" style="text-align:center;">
+    <div class="title-image-wrap" style="max-height:300px; overflow:hidden;">
+      <img src="TOOLS/title.png" alt="رحلة إلى الدماغ البشري" style="width:100%; height:auto; object-fit:cover;">
+    </div>
+    <div class="hero">
+      <span class="hero-emoji">🧠</span>
+      <h1 class="hero-title">رحلة إلى الدماغ البشري</h1>
+      <p class="hero-subtitle">كيف نتعلم ونتذكر؟ 🌟</p>
+    </div>
+    <div style="max-width:380px; margin:0 auto;">
+      <label style="display:block; font-size:15px; font-weight:700; margin-bottom:10px; color:var(--text);">👤 ما اسمك يا عبقري؟</label>
+      <input type="text" class="input-field" id="studentName" placeholder="اكتب اسمك هنا..." maxlength="30">
+      <div id="nameError" style="color:var(--danger); font-size:13px; margin-top:6px; display:none;">⚠️ الرجاء إدخال اسمك أولاً</div>
+    </div>
+    <br>
+    <button class="btn btn-primary" id="startBtn" onclick="startLesson()" style="font-size:18px; padding:16px 40px;">
+      هيا يا عبقري 🚀
+    </button>
+  </div>
+</div>
+
+<!-- SLIDE 2: OBJECTIVES -->
+<div class="slide" id="slide-2">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      أهلاً وسهلاً <strong id="welcome-name"></strong>! سعيد بوجودك في هذه الرحلة الممتعة. دعنا نتعرف أولاً على ما ستتعلمه اليوم 😊
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">📚 محطة الأهداف</div>
+    <h2 class="slide-title">ماذا ستتعلم اليوم؟</h2>
+    <p class="slide-subtitle">في نهاية هذا الدرس ستكون قادراً على...</p>
+    <div class="objectives-layout">
+      <div>
+        <ul class="obj-list">
+          <li class="obj-item"><span class="obj-icon">🔬</span><span>شرح كيف يعمل الدماغ أثناء استقبال المعلومات وتخزينها</span></li>
+          &nbsp;
+          &nbsp;
+          &nbsp;
+          <li class="obj-item"><span class="obj-icon">⚖️</span><span>التمييز بين الذاكرة قصيرة المدى وطويلة المدى من خلال أمثلة حياتية</span></li>
+          &nbsp;
+          &nbsp;
+          &nbsp;
+          <li class="obj-item"><span class="obj-icon">🎯</span><span>تطبيق استراتيجيات عملية لتحسين التذكر والاستيعاب</span></li>
+          &nbsp;
+          &nbsp;
+          &nbsp;
+          <li class="obj-item"><span class="obj-icon">📊</span><span>تقييم عاداتك الدراسية واقتراح تحسينات مناسبة</span></li>
+        </ul>
+      </div>
+      <div class="obj-video-col">
+        <video controls style="width:100%; border-radius:var(--radius); box-shadow:var(--shadow-md);">
+          <source src="TOOLS/goals.mp4" type="video/mp4">
+        </video>
+        <p style="font-size:12px; color:var(--text-light); text-align:center; margin-top:8px;">🎬 نبذة عن برنامج الدرس</p>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary" onclick="nextSlide()">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: TAMHEED -->
+<div class="slide" id="slide-3">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      هل ذاكرتك قوية؟ 🤔 دعنا نختبرها! شاهد الفيديو أولاً، ثم سنلعب لعبة خفيفة! 🎮
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🎬 التمهيد</div>
+    <h2 class="slide-title">هل ذاكرتك قوية؟ 🤔</h2>
+    <div class="video-wrap">
+      <video controls style="max-height:360px;">
+        <source src="TOOLS/intro.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+    <p style="font-size:15px; font-weight:600; margin-bottom:16px; color:var(--secondary);">🎮 اختبر ذاكرتك السريعة!</p>
+    <div id="memPhase1">
+      <p style="font-size:14px; color:var(--text-light); margin-bottom:12px;">احفظ هذه الأرقام! ستختفي بعد 5 ثوانٍ ⏱️</p>
+      <div class="memory-words">
+        <div class="memory-word">7</div><div class="memory-word">3</div><div class="memory-word">9</div><div class="memory-word">1</div><div class="memory-word">5</div>
+      </div>
+      <button class="btn btn-accent" onclick="startMemoryCountdown()">أنا جاهز! ابدأ العد ⏱️</button>
+    </div>
+    <div id="memPhase2" class="hidden">
+      <div class="timer-display" id="memTimer">5</div>
+      <div class="memory-words">
+        <div class="memory-word">7</div><div class="memory-word">3</div><div class="memory-word">9</div><div class="memory-word">1</div><div class="memory-word">5</div>
+      </div>
+    </div>
+    <div id="memPhase3" class="hidden">
+      <p style="font-size:15px; font-weight:600; margin-bottom:12px;">اكتب الأرقام التي تذكرها (مفصولة بفراغ):</p>
+      <input type="text" class="input-field" id="memAnswer" placeholder="مثال: 7 3 9 1 5" style="margin-bottom:12px;">
+      <button class="btn btn-primary" onclick="checkMemory()">تحقق من إجابتي ✅</button>
+    </div>
+    <div id="memFeedback" class="feedback-box"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide3Next" onclick="handleLocked('slide3Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: LESSON1 VIDEO + QUESTIONS -->
+<div class="slide" id="slide-4">
+  <div class="mascot-row">
+   <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      ممتاز! شاهد الفيديو بتركيز، ستحتاجه للإجابة على الأسئلة 🎯
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🧠 المحطة الأولى</div>
+    <h2 class="slide-title">مدخل إلى الدماغ البشري 🧠</h2>
+    <div class="video-wrap">
+      <video controls style="max-height:360px;">
+        <source src="TOOLS/lesson1.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+    <div id="q4_1_section">
+      <p style="font-size:16px; font-weight:700; margin:16px 0 8px;">❓ السؤال الأول: كم عدد الخلايا العصبية التقريبي في الدماغ البشري؟</p>
+      <div class="mcq-options" id="q4_1">
+        <button class="mcq-option" onclick="doMCQ('q4_1',0,0,'q4_1_fb','q4_correct','✅ صحيح تماماً يا [N]! يحتوي الدماغ البشري على حوالي 86 مليار خلية عصبية! 🧠')">
+          <span class="option-marker">أ</span> حوالي 86 مليار خلية عصبية
+        </button>
+        <button class="mcq-option" onclick="doMCQ('q4_1',1,0,'q4_1_fb','q4_correct','❌ ليس هذا الجواب يا [N]. الدماغ يحتوي على 86 مليار خلية عصبية!')">
+          <span class="option-marker">ب</span> حوالي 1 مليون خلية فقط
+        </button>
+        <button class="mcq-option" onclick="doMCQ('q4_1',2,0,'q4_1_fb','q4_correct','❌ ليس هذا الجواب يا [N]. الدماغ يحتوي على 86 مليار خلية عصبية!')">
+          <span class="option-marker">ج</span> حوالي 10 مليون خلية
+        </button>
+      </div>
+      <div id="q4_1_fb" class="feedback-box"></div>
+    </div>
+    <div id="q4_2_section" class="hidden">
+      <p style="font-size:16px; font-weight:700; margin:20px 0 8px;">❓ السؤال الثاني: صح أم خطأ؟<br><span style="font-size:15px; font-weight:500;">"الدماغ يستمر في التطور والنمو طوال حياة الإنسان"</span></p>
+      <div class="tf-row">
+        <button class="tf-btn" onclick="doTF(event,true,true,'q4_2_fb','slide4Next','✅ صحيح يا [N]! الدماغ لديه مرونة عصبية تسمح له بالتطور المستمر!','❌ خطأ يا [N]! الإجابة الصحيحة: صح — الدماغ يتطور طوال الحياة.')">✅ صح</button>
+        <button class="tf-btn" onclick="doTF(event,false,true,'q4_2_fb','slide4Next','✅ صحيح يا [N]! الدماغ لديه مرونة عصبية تسمح له بالتطور المستمر!','❌ خطأ يا [N]! الإجابة الصحيحة: صح — الدماغ يتطور طوال الحياة.')">❌ خطأ</button>
+      </div>
+      <div id="q4_2_fb" class="feedback-box"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide4Next" onclick="handleLocked('slide4Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: SHORT TERM MEMORY -->
+<div class="slide" id="slide-5">
+  <div class="mascot-row">
+   <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      رائع <span class="snref"></span>! شاهد الفيديو جيداً ثم أجب على السؤالين 🎯
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">⚡ المحطة الثانية</div>
+    <h2 class="slide-title">الذاكرة قصيرة المدى ⚡</h2>
+
+    <!-- الفيديو -->
+    <div class="video-wrap" style="margin-bottom:28px;">
+      <video controls style="width:100%; max-height:380px; display:block;">
+        <source src="TOOLS/shoermemory.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+
+    <!-- السؤال الأول -->
+    <div id="s5q1_wrap">
+      <div style="background:linear-gradient(135deg,#e8f7ef,#d4f0e2); border-radius:var(--radius); padding:18px 20px; margin-bottom:8px; border-right:4px solid var(--primary);">
+        <p style="font-size:15px; font-weight:700; color:var(--text); line-height:1.7; margin:0;">
+          ❓ <strong>السؤال الأول:</strong> تخيل أن ذاكرتك "قصيرة المدى" مثل يدك الصغيرة، كم شيئاً تستطيع أن تمسك به في نفس الوقت؟
+        </p>
+      </div>
+      <div class="mcq-options" id="s5q1">
+        <button class="mcq-option" onclick="doMCQ('s5q1',0,0,'s5q1_fb','s5q2_wrap','✅ أحسنت يا [N]! الذاكرة قصيرة المدى تستوعب أشياء قليلة فقط (5-7 عناصر)، مثل رقم هاتف أو اسم شخص 🧠')">
+          <span class="option-marker">أ</span>
+          أشياء قليلة فقط (مثل رقم هاتف أو اسم شخص)
+        </button>
+        <button class="mcq-option" onclick="doMCQ('s5q1',1,0,'s5q1_fb','s5q2_wrap','❌ للأسف لا يا [N]! الذاكرة قصيرة المدى محدودة جداً، تستوعب 5-7 عناصر فقط، وليس كل شيء!')">
+          <span class="option-marker">ب</span>
+          كل الأشياء الموجودة في العالم
+        </button>
+      </div>
+      <div id="s5q1_fb" class="feedback-box"></div>
+    </div>
+
+    <!-- السؤال الثاني (مخفي حتى الإجابة على الأول) -->
+    <div id="s5q2_wrap" class="hidden" style="margin-top:20px;">
+      <div style="background:linear-gradient(135deg,#e8f2fa,#d0e8f7); border-radius:var(--radius); padding:18px 20px; margin-bottom:8px; border-right:4px solid var(--secondary);">
+        <p style="font-size:15px; font-weight:700; color:var(--text); line-height:1.7; margin:0;">
+          ❓ <strong>السؤال الثاني:</strong> إذا أخبرك المعلم برقم سري لتكتبه على السبورة، ماذا سيحدث للرقم إذا لم تردده في سرك وأنت في طريقك للسبورة؟
+        </p>
+      </div>
+      <div class="mcq-options" id="s5q2">
+        <button class="mcq-option" onclick="doMCQ('s5q2',0,1,'s5q2_fb','slide5Next','❌ ليس هذا ما يحدث يا [N]! الذاكرة قصيرة المدى لا تحتفظ بالمعلومات إلى الأبد، تحتاج التكرار والانتباه!')">
+          <span class="option-marker">أ</span>
+          سيبقى في عقلي للأبد
+        </button>
+        <button class="mcq-option" onclick="doMCQ('s5q2',1,1,'s5q2_fb','slide5Next','✅ صحيح تماماً يا [N]! الذاكرة قصيرة المدى تنسى بسرعة إذا لم تكرر المعلومة أو تنتبه لها 👏')">
+          <span class="option-marker">ب</span>
+          سأنساه بسرعة ويختفي من عقلي
+        </button>
+      </div>
+      <div id="s5q2_fb" class="feedback-box"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide5Next" onclick="handleLocked('slide5Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: WORD GAME -->
+<div class="slide" id="slide-6">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      حان وقت اللعب! سأريك كلمات لفترة قصيرة ثم أخفيها. هل ستتذكرها؟ 🎮
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🎮 نشاط تفاعلي</div>
+    <h2 class="slide-title">لعبة تذكر الكلمات 🎯</h2>
+    <div id="wg1">
+      <p style="font-size:15px; color:var(--text-light); margin-bottom:16px;">ستظهر 6 كلمات لمدة 8 ثوانٍ. احفظها! 🧠</p>
+      <button class="btn btn-accent" onclick="startWordGame()">ابدأ اللعبة 🎮</button>
+    </div>
+    <div id="wg2" class="hidden">
+      <p style="font-size:14px; font-weight:600; margin-bottom:12px; color:var(--primary);">تختفي بعد: <span id="wgTimer" style="font-weight:900;">8</span> ثوانٍ</p>
+      <div class="memory-words">
+        <div class="memory-word">كتاب</div><div class="memory-word">قمر</div><div class="memory-word">نخلة</div>
+        <div class="memory-word">مدرسة</div><div class="memory-word">بحر</div><div class="memory-word">عُمان</div>
+      </div>
+    </div>
+    <div id="wg3" class="hidden">
+      <p style="font-size:15px; font-weight:600; margin-bottom:12px;">اكتب الكلمات التي تتذكرها:</p>
+      <div class="memory-input-grid">
+        <input class="memory-input" id="wi0" placeholder="الكلمة 1">
+        <input class="memory-input" id="wi1" placeholder="الكلمة 2">
+        <input class="memory-input" id="wi2" placeholder="الكلمة 3">
+        <input class="memory-input" id="wi3" placeholder="الكلمة 4">
+        <input class="memory-input" id="wi4" placeholder="الكلمة 5">
+        <input class="memory-input" id="wi5" placeholder="الكلمة 6">
+      </div>
+      <button class="btn btn-primary" onclick="checkWordGame()" style="margin-top:12px;">تحقق ✅</button>
+      <div id="wg-fb" class="feedback-box"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide6Next" onclick="handleLocked('slide6Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: LONG TERM MEMORY -->
+<div class="slide" id="slide-7">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      أحسنت! الآن سندرس الذاكرة طويلة المدى من خلال قصة ممتعة 📖
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">📚 المحطة الثالثة</div>
+    <h2 class="slide-title">الذاكرة طويلة المدى 🗃️</h2>
+    
+    <!-- زر القراءة الصوتية مع أدوات التحكم -->
+    <div style="margin-bottom:16px;">
+      <button class="read-aloud-btn" id="readAloudBtn" onclick="showStoryAudio()">
+        🔊 استمع للقصة — تشغيل القراءة الصوتية
+      </button>
+      <audio id="storyAudio" src="TOOLS/PARAGRAPH.mp4" preload="auto" controls
+             style="display:none; width:100%; margin-top:10px; border-radius:8px;"></audio>
+    </div>
+
+    <div style="background:var(--primary-pale); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+      <h3 style="font-size:15px; font-weight:700; color:var(--primary); margin-bottom:10px;">🔑 مميزات الذاكرة طويلة المدى</h3>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:14px;">
+        <li>💾 تخزن المعلومات لفترات طويلة (أيام، سنوات، مدى الحياة)</li>
+        <li>📈 طاقتها غير محدودة تقريباً</li>
+        <li>🔄 تتكون عبر التكرار والاهتمام والربط</li>
+        <li>🌟 تشمل المهارات والذكريات والمعرفة</li>
+      </ul>
+    </div>
+    <p style="font-size:16px; font-weight:700; margin-bottom:12px;">❓ ما هو السبب الرئيسي لنجاح سالم في الاختبار؟</p>
+    <div class="mcq-options" id="q7">
+      <button class="mcq-option" onclick="doMCQ('q7',0,1,'q7_fb','slide7Next','❌ المراجعة في يوم واحد لا تكفي يا [N]. الذاكرة طويلة المدى تحتاج تكراراً!')">
+        <span class="option-marker">أ</span> درس كل المادة في يوم واحد
+      </button>
+      <button class="mcq-option" onclick="doMCQ('q7',1,1,'q7_fb','slide7Next','✅ صحيح يا [N]! التكرار المنتظم يوماً بيوم ينقل المعلومات للذاكرة طويلة المدى!')">
+        <span class="option-marker">ب</span> كرر المراجعة بانتظام لمدة أسبوع
+      </button>
+      <button class="mcq-option" onclick="doMCQ('q7',2,1,'q7_fb','slide7Next','❌ الحفظ الصم وحده لا يكفي يا [N]. التكرار المنتظم هو المفتاح!')">
+        <span class="option-marker">ج</span> حفظ المادة عن ظهر قلب مرة واحدة
+      </button>
+    </div>
+    <div id="q7_fb" class="feedback-box"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide7Next" onclick="handleLocked('slide7Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: STRATEGIES -->
+<div class="slide" id="slide-8">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      اضغط على كل بطاقة لاستكشافها، ثم اختر استراتيجية وطبقها! 🎯
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🎯 المحطة الرابعة</div>
+    <h2 class="slide-title">استراتيجيات التذكر الذكي 🧠✨</h2>
+    <div class="strategy-grid">
+      <div class="strategy-card" onclick="pickStrategy(this,'التكرار المتباعد')">
+        <div class="strategy-icon">🔄</div>
+        <div class="strategy-title">التكرار المتباعد</div>
+        <div class="strategy-desc">راجع المعلومة بفترات متزايدة: بعد يوم، ثم 3 أيام، ثم أسبوع</div>
+      </div>
+      <div class="strategy-card" onclick="pickStrategy(this,'الربط الذهني')">
+        <div class="strategy-icon">🔗</div>
+        <div class="strategy-title">الربط الذهني</div>
+        <div class="strategy-desc">اربط المعلومة الجديدة بشيء تعرفه مسبقاً من حياتك</div>
+      </div>
+      <div class="strategy-card" onclick="pickStrategy(this,'الخرائط الذهنية')">
+        <div class="strategy-icon">🗺️</div>
+        <div class="strategy-title">الخرائط الذهنية</div>
+        <div class="strategy-desc">ارسم خريطة تربط الأفكار بصرياً في مكان واحد</div>
+      </div>
+      <div class="strategy-card" onclick="pickStrategy(this,'الترميز البصري')">
+        <div class="strategy-icon">🎨</div>
+        <div class="strategy-title">الترميز البصري</div>
+        <div class="strategy-desc">حول المعلومات إلى صور أو رسومات في ذهنك</div>
+      </div>
+    </div>
+    <div class="strategy-apply-box hidden" id="strategyApply">
+      <div class="selected-strategy-label" id="selectedStrategyLabel"></div>
+      <p style="font-size:14px; margin-bottom:8px; color:var(--text-light);">طبق هذه الاستراتيجية على درس العلوم. اكتب كيف ستطبقها:</p>
+      <textarea class="apply-textarea" id="strategyText" placeholder="اكتب هنا..."></textarea>
+      <button class="btn btn-primary" onclick="submitStrategy()" style="margin-top:10px;">تأكيد ✅</button>
+    </div>
+    <div id="strategy-fb" class="feedback-box"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide8Next" onclick="handleLocked('slide8Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: TIPS -->
+<div class="slide" id="slide-9">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      نصائح ذهبية! اضغط على كل بطاقة لتكتشف السر بداخلها 🌟
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">💡 نصائح ذهبية</div>
+    <h2 class="slide-title">نصائح لتحسين ذاكرتك 💡</h2>
+    <div class="tips-grid">
+      <div class="tip-card" data-tip="0" onclick="revealTip(this)">
+        <div class="tip-icon">😴</div>
+        <div class="tip-title">النوم الكافي</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">النوم 8 ساعات يومياً يساعد الدماغ على تثبيت الذكريات وترتيبها</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="1" onclick="revealTip(this)">
+        <div class="tip-icon">🏃</div>
+        <div class="tip-title">الرياضة والحركة</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">30 دقيقة من الحركة يومياً تزيد تدفق الدم للدماغ وتعزز التركيز</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="2" onclick="revealTip(this)">
+        <div class="tip-icon">💧</div>
+        <div class="tip-title">شرب الماء</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">الدماغ 75% ماء! العطش يقلل التركيز والذاكرة بشكل كبير</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="3" onclick="revealTip(this)">
+        <div class="tip-icon">📵</div>
+        <div class="tip-title">تقليل التشتت</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">أغلق الهاتف أثناء الدراسة. التشتت يمحو الذاكرة قصيرة المدى فوراً</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="4" onclick="revealTip(this)">
+        <div class="tip-icon">🍎</div>
+        <div class="tip-title">التغذية الصحية</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">المكسرات والأسماك والخضروات تقوي الخلايا العصبية وتحسن الذاكرة</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="5" onclick="revealTip(this)">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-title">التركيز العميق</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">ادرس 25 دقيقة بتركيز كامل، ثم استرح 5 دقائق (تقنية بومودورو)</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary" onclick="nextSlide()">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: END + CERTIFICATE -->
+<div class="slide" id="slide-10">
+  <div class="mascot-row">
+    <div class="mascot-avatar" id="mascotEl">
+      <img src="TOOLS/teacher.png" id="mascotImg" alt="الأستاذ سالم" onerror="this.parentElement.innerHTML='👨‍🏫';">
+    </div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      <span id="final-msg">مبروك! أكملت الرحلة بنجاح! 🎉</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🏁 النهاية</div>
+    <h2 class="slide-title" style="text-align:center;">🎉 أحسنت يا <span id="finalName"></span>!</h2>
+    <div style="margin-bottom:20px;">
+      <h3 style="font-size:16px; font-weight:700; color:var(--secondary); margin-bottom:12px;">📋 ملخص ما تعلمته</h3>
+      <div class="summary-item">🧠 <span>تعرفت على بنية الدماغ ووظائفه الأساسية</span></div>
+      <div class="summary-item">⚡ <span>فهمت الذاكرة قصيرة المدى وحدودها (5-7 عناصر)</span></div>
+      <div class="summary-item">🗃️ <span>اكتشفت الذاكرة طويلة المدى وكيف تبنيها</span></div>
+      <div class="summary-item">🎯 <span>تعلمت 4 استراتيجيات ذكية للتذكر والحفظ</span></div>
+      <div class="summary-item">💡 <span>اكتسبت 6 نصائح ذهبية لتحسين أدائك الدراسي</span></div>
+    </div>
+    <div class="certificate" id="certificate">
+      <div class="cert-omani-bar"></div>
+      <!-- شعار الجامعة — نفس ملف logo.png المستخدم في الشريط العلوي -->
+      <img src="logo.png" alt="شعار الجامعة" class="cert-uni-logo"
+           onerror="this.style.display='none'; document.getElementById('certLogoFb').style.display='block';">
+      <span class="cert-uni-logo-fallback" id="certLogoFb" style="display:none;">🏛️</span>
+      <div class="cert-ribbon">شهادة إتمام</div>
+      <div class="cert-stars">🌟 🌟 🌟</div>
+      <div class="cert-title">يُشهد بأن الطالب / الطالبة</div>
+      <div class="cert-name" id="certName"></div>
+      <div class="cert-lesson">أتم بنجاح درس<br><strong>رحلة إلى الدماغ البشري: كيف نتعلم ونتذكر</strong></div>
+      <div class="cert-message" id="certMessage"></div>
+      <span class="cert-badge">🧠</span>
+      <div class="cert-score-box" id="certScore"></div>
+      <div class="cert-date" id="certDate"></div>
+      <div style="margin-top:16px; display:flex; gap:16px; justify-content:center; position:relative; z-index:1;">
+        <div style="text-align:center;"><div style="font-size:22px;">🇴🇲</div><div style="font-size:11px; color:rgba(255,255,255,0.5);">سلطنة عُمان</div></div>
+        <div style="text-align:center;"><div style="font-size:22px;">📚</div><div style="font-size:11px; color:rgba(255,255,255,0.5);">رحلة التعلم الذكي</div></div>
+      </div>
+    </div>
+    <div class="nav-row" style="justify-content:center; gap:16px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="printReport()">🖨️ طباعة التقرير الكامل</button>
+      <button class="btn btn-secondary" onclick="restartLesson()">🔄 إعادة الدرس</button>
+    </div>
+  </div>
+</div><!-- SLIDE 6: WORD GAME -->
+<div class="slide" id="slide-6">
+  <div class="mascot-row">
+    <div class="mascot-avatar">👨‍🏫</div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      حان وقت اللعب! سأريك كلمات لفترة قصيرة ثم أخفيها. هل ستتذكرها؟ 🎮
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🎮 نشاط تفاعلي</div>
+    <h2 class="slide-title">لعبة تذكر الكلمات 🎯</h2>
+    <div id="wg1">
+      <p style="font-size:15px; color:var(--text-light); margin-bottom:16px;">ستظهر 6 كلمات لمدة 8 ثوانٍ. احفظها! 🧠</p>
+      <button class="btn btn-accent" onclick="startWordGame()">ابدأ اللعبة 🎮</button>
+    </div>
+    <div id="wg2" class="hidden">
+      <p style="font-size:14px; font-weight:600; margin-bottom:12px; color:var(--primary);">تختفي بعد: <span id="wgTimer" style="font-weight:900;">8</span> ثوانٍ</p>
+      <div class="memory-words">
+        <div class="memory-word">كتاب</div><div class="memory-word">قمر</div><div class="memory-word">نخلة</div>
+        <div class="memory-word">مدرسة</div><div class="memory-word">بحر</div><div class="memory-word">عُمان</div>
+      </div>
+    </div>
+    <div id="wg3" class="hidden">
+      <p style="font-size:15px; font-weight:600; margin-bottom:12px;">اكتب الكلمات التي تتذكرها:</p>
+      <div class="memory-input-grid">
+        <input class="memory-input" id="wi0" placeholder="الكلمة 1">
+        <input class="memory-input" id="wi1" placeholder="الكلمة 2">
+        <input class="memory-input" id="wi2" placeholder="الكلمة 3">
+        <input class="memory-input" id="wi3" placeholder="الكلمة 4">
+        <input class="memory-input" id="wi4" placeholder="الكلمة 5">
+        <input class="memory-input" id="wi5" placeholder="الكلمة 6">
+      </div>
+      <button class="btn btn-primary" onclick="checkWordGame()" style="margin-top:12px;">تحقق ✅</button>
+      <div id="wg-fb" class="feedback-box"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide6Next" onclick="handleLocked('slide6Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: LONG TERM MEMORY -->
+<div class="slide" id="slide-7">
+  <div class="mascot-row">
+    <div class="mascot-avatar">👨‍🏫</div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      أحسنت! الآن سندرس الذاكرة طويلة المدى من خلال قصة ممتعة 📖
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">📚 المحطة الثالثة</div>
+    <h2 class="slide-title">الذاكرة طويلة المدى 🗃️</h2>
+    <div class="story-box">
+      <div class="story-title">📖 قصة سالم والاختبار</div>
+      <p>كان سالم طالباً في الصف السادس بمدرسة مسقط الابتدائية. قبل أسبوع من اختبار العلوم، بدأ بمراجعة دروسه يومياً لمدة 30 دقيقة فقط. كان يقرأ الدرس، ثم يغلق الكتاب ويحاول تذكر ما قرأه. كرر هذه العملية كل يوم.</p>
+      <br>
+      <p>في يوم الاختبار، تذكر سالم كل شيء بوضوح! قال لصديقه: "التكرار المنتظم هو سر النجاح. الذاكرة طويلة المدى تحتاج وقتاً وتكراراً، لكنها تحفظ المعلومات لسنوات!"</p>
+    </div>
+    <!-- زر القراءة الصوتية مع أدوات التحكم -->
+    <div style="margin-bottom:16px;">
+      <button class="read-aloud-btn" id="readAloudBtn" onclick="showStoryAudio()">
+        🔊 استمع للقصة — تشغيل القراءة الصوتية
+      </button>
+      <audio id="storyAudio" src="story.mp3" preload="auto" controls
+             style="display:none; width:100%; margin-top:10px; border-radius:8px;"></audio>
+    </div>
+
+    <div style="background:var(--primary-pale); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+      <h3 style="font-size:15px; font-weight:700; color:var(--primary); margin-bottom:10px;">🔑 مميزات الذاكرة طويلة المدى</h3>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:14px;">
+        <li>💾 تخزن المعلومات لفترات طويلة (أيام، سنوات، مدى الحياة)</li>
+        <li>📈 طاقتها غير محدودة تقريباً</li>
+        <li>🔄 تتكون عبر التكرار والاهتمام والربط</li>
+        <li>🌟 تشمل المهارات والذكريات والمعرفة</li>
+      </ul>
+    </div>
+    <p style="font-size:16px; font-weight:700; margin-bottom:12px;">❓ ما هو السبب الرئيسي لنجاح سالم في الاختبار؟</p>
+    <div class="mcq-options" id="q7">
+      <button class="mcq-option" onclick="doMCQ('q7',0,1,'q7_fb','slide7Next','❌ المراجعة في يوم واحد لا تكفي يا [N]. الذاكرة طويلة المدى تحتاج تكراراً!')">
+        <span class="option-marker">أ</span> درس كل المادة في يوم واحد
+      </button>
+      <button class="mcq-option" onclick="doMCQ('q7',1,1,'q7_fb','slide7Next','✅ صحيح يا [N]! التكرار المنتظم يوماً بيوم ينقل المعلومات للذاكرة طويلة المدى!')">
+        <span class="option-marker">ب</span> كرر المراجعة بانتظام لمدة أسبوع
+      </button>
+      <button class="mcq-option" onclick="doMCQ('q7',2,1,'q7_fb','slide7Next','❌ الحفظ الصم وحده لا يكفي يا [N]. التكرار المنتظم هو المفتاح!')">
+        <span class="option-marker">ج</span> حفظ المادة عن ظهر قلب مرة واحدة
+      </button>
+    </div>
+    <div id="q7_fb" class="feedback-box"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide7Next" onclick="handleLocked('slide7Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: STRATEGIES -->
+<div class="slide" id="slide-8">
+  <div class="mascot-row">
+    <div class="mascot-avatar">👨‍🏫</div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      اضغط على كل بطاقة لاستكشافها، ثم اختر استراتيجية وطبقها! 🎯
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🎯 المحطة الرابعة</div>
+    <h2 class="slide-title">استراتيجيات التذكر الذكي 🧠✨</h2>
+    <div class="strategy-grid">
+      <div class="strategy-card" onclick="pickStrategy(this,'التكرار المتباعد')">
+        <div class="strategy-icon">🔄</div>
+        <div class="strategy-title">التكرار المتباعد</div>
+        <div class="strategy-desc">راجع المعلومة بفترات متزايدة: بعد يوم، ثم 3 أيام، ثم أسبوع</div>
+      </div>
+      <div class="strategy-card" onclick="pickStrategy(this,'الربط الذهني')">
+        <div class="strategy-icon">🔗</div>
+        <div class="strategy-title">الربط الذهني</div>
+        <div class="strategy-desc">اربط المعلومة الجديدة بشيء تعرفه مسبقاً من حياتك</div>
+      </div>
+      <div class="strategy-card" onclick="pickStrategy(this,'الخرائط الذهنية')">
+        <div class="strategy-icon">🗺️</div>
+        <div class="strategy-title">الخرائط الذهنية</div>
+        <div class="strategy-desc">ارسم خريطة تربط الأفكار بصرياً في مكان واحد</div>
+      </div>
+      <div class="strategy-card" onclick="pickStrategy(this,'الترميز البصري')">
+        <div class="strategy-icon">🎨</div>
+        <div class="strategy-title">الترميز البصري</div>
+        <div class="strategy-desc">حول المعلومات إلى صور أو رسومات في ذهنك</div>
+      </div>
+    </div>
+    <div class="strategy-apply-box hidden" id="strategyApply">
+      <div class="selected-strategy-label" id="selectedStrategyLabel"></div>
+      <p style="font-size:14px; margin-bottom:8px; color:var(--text-light);">طبق هذه الاستراتيجية على درس العلوم. اكتب كيف ستطبقها:</p>
+      <textarea class="apply-textarea" id="strategyText" placeholder="اكتب هنا..."></textarea>
+      <button class="btn btn-primary" onclick="submitStrategy()" style="margin-top:10px;">تأكيد ✅</button>
+    </div>
+    <div id="strategy-fb" class="feedback-box"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary btn-locked" id="slide8Next" onclick="handleLocked('slide8Next')">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: TIPS -->
+<div class="slide" id="slide-9">
+  <div class="mascot-row">
+    <div class="mascot-avatar">👨‍🏫</div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      نصائح ذهبية! اضغط على كل بطاقة لتكتشف السر بداخلها 🌟
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">💡 نصائح ذهبية</div>
+    <h2 class="slide-title">نصائح لتحسين ذاكرتك 💡</h2>
+    <div class="tips-grid">
+      <div class="tip-card" data-tip="0" onclick="revealTip(this)">
+        <div class="tip-icon">😴</div>
+        <div class="tip-title">النوم الكافي</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">النوم 8 ساعات يومياً يساعد الدماغ على تثبيت الذكريات وترتيبها</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="1" onclick="revealTip(this)">
+        <div class="tip-icon">🏃</div>
+        <div class="tip-title">الرياضة والحركة</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">30 دقيقة من الحركة يومياً تزيد تدفق الدم للدماغ وتعزز التركيز</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="2" onclick="revealTip(this)">
+        <div class="tip-icon">💧</div>
+        <div class="tip-title">شرب الماء</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">الدماغ 75% ماء! العطش يقلل التركيز والذاكرة بشكل كبير</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="3" onclick="revealTip(this)">
+        <div class="tip-icon">📵</div>
+        <div class="tip-title">تقليل التشتت</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">أغلق الهاتف أثناء الدراسة. التشتت يمحو الذاكرة قصيرة المدى فوراً</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="4" onclick="revealTip(this)">
+        <div class="tip-icon">🍎</div>
+        <div class="tip-title">التغذية الصحية</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">المكسرات والأسماك والخضروات تقوي الخلايا العصبية وتحسن الذاكرة</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+      <div class="tip-card" data-tip="5" onclick="revealTip(this)">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-title">التركيز العميق</div>
+        <div class="tip-text" style="display:none; font-size:13px; color:var(--text-light); line-height:1.5;">ادرس 25 دقيقة بتركيز كامل، ثم استرح 5 دقائق (تقنية بومودورو)</div>
+        <div class="tip-preview" style="font-size:12px; color:var(--text-light);">🔊 اضغط لاكتشاف السر!</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevSlide()">◀ السابق</button>
+      <button class="btn btn-primary" onclick="nextSlide()">التالي ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: END + CERTIFICATE -->
+<div class="slide" id="slide-10">
+  <div class="mascot-row">
+    <div class="mascot-avatar">👨‍🏫</div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">الأستاذ سالم 🇴🇲</div>
+      <span id="final-msg">مبروك! أكملت الرحلة بنجاح! 🎉</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-badge">🏁 النهاية</div>
+    <h2 class="slide-title" style="text-align:center;">🎉 أحسنت يا <span id="finalName"></span>!</h2>
+    <div style="margin-bottom:20px;">
+      <h3 style="font-size:16px; font-weight:700; color:var(--secondary); margin-bottom:12px;">📋 ملخص ما تعلمته</h3>
+      <div class="summary-item">🧠 <span>تعرفت على بنية الدماغ ووظائفه الأساسية</span></div>
+      <div class="summary-item">⚡ <span>فهمت الذاكرة قصيرة المدى وحدودها (5-7 عناصر)</span></div>
+      <div class="summary-item">🗃️ <span>اكتشفت الذاكرة طويلة المدى وكيف تبنيها</span></div>
+      <div class="summary-item">🎯 <span>تعلمت 4 استراتيجيات ذكية للتذكر والحفظ</span></div>
+      <div class="summary-item">💡 <span>اكتسبت 6 نصائح ذهبية لتحسين أدائك الدراسي</span></div>
+    </div>
+    <div class="certificate" id="certificate">
+      <div class="cert-omani-bar"></div>
+      <!-- شعار الجامعة — نفس ملف logo.png المستخدم في الشريط العلوي -->
+      <img src="logo.png" alt="شعار الجامعة" class="cert-uni-logo"
+           onerror="this.style.display='none'; document.getElementById('certLogoFb').style.display='block';">
+      <span class="cert-uni-logo-fallback" id="certLogoFb" style="display:none;">🏛️</span>
+      <div class="cert-ribbon">شهادة إتمام</div>
+      <div class="cert-stars">🌟 🌟 🌟</div>
+      <div class="cert-title">يُشهد بأن الطالب / الطالبة</div>
+      <div class="cert-name" id="certName"></div>
+      <div class="cert-lesson">أتم بنجاح درس<br><strong>رحلة إلى الدماغ البشري: كيف نتعلم ونتذكر</strong></div>
+      <div class="cert-message" id="certMessage"></div>
+      <span class="cert-badge">🧠</span>
+      <div class="cert-score-box" id="certScore"></div>
+      <div class="cert-date" id="certDate"></div>
+      <div style="margin-top:16px; display:flex; gap:16px; justify-content:center; position:relative; z-index:1;">
+        <div style="text-align:center;"><div style="font-size:22px;">🇴🇲</div><div style="font-size:11px; color:rgba(255,255,255,0.5);">سلطنة عُمان</div></div>
+        <div style="text-align:center;"><div style="font-size:22px;">📚</div><div style="font-size:11px; color:rgba(255,255,255,0.5);">رحلة التعلم الذكي</div></div>
+      </div>
+    </div>
+    <div class="nav-row" style="justify-content:center; gap:16px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="printReport()">🖨️ طباعة التقرير الكامل</button>
+      <button class="btn btn-secondary" onclick="restartLesson()">🔄 إعادة الدرس</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+<div id="confettiEl" class="confetti-container"></div>
+
+<script>
+// ===================== STATE =====================
+let currentSlide = 1;
+const TOTAL = 10;
+let studentName = '';
+let score = 0;
+const WORDS = ['كتاب','قمر','نخلة','مدرسة','بحر','عُمان'];
+const answerLog = [];
+let strategyName = '';
+let strategyApply = '';
+let storyPlaying = false;
+
+// Locked next buttons map
+const locked = { slide3Next:true, slide4Next:true, slide5Next:true, slide6Next:true, slide7Next:true, slide8Next:true };
+
+// ===================== AUDIO =====================
+// غيّر أسماء الملفات في عناصر <audio> أعلاه فقط — الكود جاهز
+
+// صوت زر البداية (مخفي)
+function playStart(){
+  const a = document.getElementById('startAudio');
+  if(!a) return;
+  a.currentTime = 0;
+  a.play().catch(()=>{});
+}
+
+// صوت الإجابة الصحيحة — يختار عشوائياً من 3 ملفات
+function playCorrect(){
+  const n = Math.floor(Math.random() * 3) + 1;
+  const a = document.getElementById('correctAudio' + n);
+  if(!a) return;
+  a.currentTime = 0;
+  a.play().catch(()=>{});
+}
+
+// صوت الإجابة الخاطئة — يختار عشوائياً من 3 ملفات
+function playWrong(){
+  const n = Math.floor(Math.random() * 3) + 1;
+  const a = document.getElementById('wrongAudio' + n);
+  if(!a) return;
+  a.currentTime = 0;
+  a.play().catch(()=>{});
+}
+
+// صوت النصيحة — يوقف السابق ويشغّل الجديد
+let currentTipAudio = null;
+function playTipAudio(index){
+  // أوقف أي صوت نصيحة شاغل
+  if(currentTipAudio){ currentTipAudio.pause(); currentTipAudio.currentTime = 0; }
+  const a = document.getElementById('tipAudio' + index);
+  if(!a) return;
+  currentTipAudio = a;
+  a.currentTime = 0;
+  a.play().catch(()=>{});
+}
+
+// أوقف كل أصوات النصائح (عند الانتقال للشريحة التالية)
+function stopAllTipAudios(){
+  for(let i = 0; i < 6; i++){
+    const a = document.getElementById('tipAudio' + i);
+    if(a){ a.pause(); a.currentTime = 0; }
+  }
+  currentTipAudio = null;
+}
+
+// القراءة الصوتية — تُظهر المشغّل مع أدوات التحكم عند الضغط
+function showStoryAudio(){
+  const audio = document.getElementById('storyAudio');
+  const btn   = document.getElementById('readAloudBtn');
+  audio.style.display = 'block';
+  btn.style.display   = 'none';
+  audio.currentTime   = 0;
+  audio.play().catch(()=>{});
+}
+
+// Attach hover sound to all buttons
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.btn,.mcq-option,.tf-btn,.strategy-card,.tip-card,.read-aloud-btn').forEach(el=>{
+    el.addEventListener('mouseenter', playHover);
+  });
+});
+
+// ===================== TOAST =====================
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ===================== LOCKED NEXT =====================
+function handleLocked(id){
+  if(locked[id]) showToast('🔒 أجب على الأسئلة أولاً للمتابعة!');
+}
+function unlockNext(id){
+  locked[id]=false;
+  const btn=document.getElementById(id);
+  if(btn){ btn.classList.remove('btn-locked'); btn.onclick=()=>nextSlide(); }
+}
+
+// ===================== PROGRESS =====================
+function updateProgress(){
+  const pct=Math.round(((currentSlide-1)/(TOTAL-1))*100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressPct').textContent=pct+'%';
+  document.getElementById('scoreBadge').textContent='⭐ '+score;
+}
+
+// ===================== NAVIGATION =====================
+function showSlide(n){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  document.getElementById('slide-'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateProgress();
+  if(n===10){ setupCert(); launchConfetti(); }
+}
+function nextSlide(){
+  if(currentSlide === 9) stopAllTipAudios();
+  if(currentSlide<TOTAL){ currentSlide++; showSlide(currentSlide); }
+}
+function prevSlide(){
+  if(currentSlide === 9) stopAllTipAudios();
+  if(currentSlide>1){ currentSlide--; showSlide(currentSlide); }
+}
+
+// ===================== START =====================
+function startLesson(){
+  const v=document.getElementById('studentName').value.trim();
+  if(!v){ document.getElementById('nameError').style.display='block'; document.getElementById('studentName').focus(); return; }
+  studentName=v;
+  document.getElementById('nameError').style.display='none';
+  playStart();
+  document.getElementById('welcome-name').textContent=studentName;
+  document.getElementById('finalName').textContent=studentName;
+  document.getElementById('certName').textContent=studentName;
+  document.querySelectorAll('.snref').forEach(el=>el.textContent=studentName);
+  currentSlide=2; showSlide(2);
+}
+
+// ===================== MCQ =====================
+// doMCQ(groupId, selectedIdx, correctIdx, fbId, nextOrSpecial, msg)
+// nextOrSpecial: nextBtnId OR 'q4_correct' (special: show q4_2)
+function doMCQ(gId, sel, cor, fbId, nextId, msg){
+  const opts=document.querySelectorAll('#'+gId+' .mcq-option');
+  opts.forEach((o,i)=>{ o.disabled=true; if(i===cor) o.classList.add('correct'); else if(i===sel&&sel!==cor) o.classList.add('wrong'); });
+  const personMsg=msg.replace(/\[N\]/g,studentName);
+  const fb=document.getElementById(fbId);
+  fb.textContent=personMsg; fb.className='feedback-box '+(sel===cor?'correct':'wrong'); fb.style.display='block';
+  const isOk=sel===cor;
+  // Log
+  const qLabels={
+    'q4_1':'كم عدد الخلايا العصبية في الدماغ؟',
+    'q7':'ما سبب نجاح سالم في الاختبار؟',
+    's5q1':'كم شيئاً تمسك به الذاكرة قصيرة المدى؟',
+    's5q2':'ماذا يحدث للرقم إذا لم تردده في سرك؟'
+  };
+  answerLog.push({q:qLabels[gId]||gId, a:opts[sel]?.textContent?.trim()||'', ok:isOk});
+  if(isOk){ score+=10; updateProgress(); playCorrect(); } else { playWrong(); }
+  if(nextId==='q4_correct'){
+    setTimeout(()=>document.getElementById('q4_2_section').classList.remove('hidden'),1500);
+  } else if(nextId==='s5q2_wrap'){
+    setTimeout(()=>document.getElementById('s5q2_wrap').classList.remove('hidden'),1500);
+  } else {
+    setTimeout(()=>unlockNext(nextId),1500);
+  }
+}
+
+// ===================== TF =====================
+function doTF(ev, sel, cor, fbId, nextId, msgOk, msgWrong){
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  const btn=ev.currentTarget;
+  const isOk=sel===cor;
+  btn.classList.add(isOk?'correct':'wrong');
+  const msg=(isOk?msgOk:msgWrong).replace(/\[N\]/g,studentName);
+  const fb=document.getElementById(fbId);
+  fb.textContent=msg; fb.className='feedback-box '+(isOk?'correct':'wrong'); fb.style.display='block';
+  answerLog.push({q:'الدماغ يستمر في التطور طوال الحياة؟', a:sel?'صح ✅':'خطأ ❌', ok:isOk});
+  if(isOk){ score+=10; updateProgress(); playCorrect(); } else { playWrong(); }
+  setTimeout(()=>unlockNext(nextId),1500);
+}
+
+// ===================== MEMORY TEST =====================
+let memTmr;
+function startMemoryCountdown(){
+  document.getElementById('memPhase1').classList.add('hidden');
+  document.getElementById('memPhase2').classList.remove('hidden');
+  let t=5; document.getElementById('memTimer').textContent=t;
+  memTmr=setInterval(()=>{ t--; document.getElementById('memTimer').textContent=t; if(t<=0){ clearInterval(memTmr); document.getElementById('memPhase2').classList.add('hidden'); document.getElementById('memPhase3').classList.remove('hidden'); }},1000);
+}
+function checkMemory(){
+  const ans=document.getElementById('memAnswer').value.trim();
+  const cor=['7','3','9','1','5'];
+  const got=ans.split(/\s+/).filter(n=>cor.includes(n)).length;
+  const fb=document.getElementById('memFeedback');
+  fb.style.display='block';
+  answerLog.push({q:'اختبار الأرقام السريع',a:`تذكر ${got}/5`,ok:got>=4});
+  if(got>=4){ fb.className='feedback-box correct'; fb.textContent=`رائع يا ${studentName}! تذكرت ${got} من 5 أرقام! ذاكرتك قوية جداً 💪`; score+=10; updateProgress(); playCorrect(); }
+  else { fb.className='feedback-box wrong'; fb.textContent=`أحسنت المحاولة يا ${studentName}! تذكرت ${got} من 5. سنتعلم كيف نقوي الذاكرة 💡`; playWrong(); }
+  unlockNext('slide3Next');
+}
+
+// ===================== WORD GAME =====================
+let wgTmr;
+function startWordGame(){
+  document.getElementById('wg1').classList.add('hidden');
+  document.getElementById('wg2').classList.remove('hidden');
+  let t=8; document.getElementById('wgTimer').textContent=t;
+  wgTmr=setInterval(()=>{ t--; document.getElementById('wgTimer').textContent=t; if(t<=0){ clearInterval(wgTmr); document.getElementById('wg2').classList.add('hidden'); document.getElementById('wg3').classList.remove('hidden'); }},1000);
+}
+function checkWordGame(){
+  const inputs=['wi0','wi1','wi2','wi3','wi4','wi5'].map(id=>document.getElementById(id).value.trim());
+  let got=0; WORDS.forEach(w=>{ if(inputs.includes(w)) got++; });
+  const fb=document.getElementById('wg-fb'); fb.style.display='block';
+  score+=got*3; updateProgress();
+  answerLog.push({q:'لعبة تذكر الكلمات',a:`تذكر ${got}/6`,ok:got>=4});
+  if(got>=5){ fb.className='feedback-box correct'; fb.textContent=`ممتاز يا ${studentName}! تذكرت ${got} من 6 كلمات! ذاكرتك رائعة 🌟`; playCorrect(); }
+  else if(got>=3){ fb.className='feedback-box correct'; fb.textContent=`أحسنت يا ${studentName}! تذكرت ${got} كلمات. يمكن تقوية الذاكرة! 💪`; }
+  else { fb.className='feedback-box wrong'; fb.textContent=`لا بأس يا ${studentName}! تذكرت ${got} كلمات فقط. سنتعلم الاستراتيجيات! 📚`; playWrong(); }
+  unlockNext('slide6Next');
+}
+
+// ===================== STRATEGY =====================
+function pickStrategy(el, name){
+  document.querySelectorAll('.strategy-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active'); strategyName=name;
+  document.getElementById('strategyApply').classList.remove('hidden');
+  document.getElementById('selectedStrategyLabel').textContent='✅ اخترت: '+name;
+  document.getElementById('strategyText').dataset.strategy=name;
+}
+function submitStrategy(){
+  const txt=document.getElementById('strategyText').value.trim();
+  if(!txt){ showToast('الرجاء كتابة كيف ستطبق الاستراتيجية'); return; }
+  strategyApply=txt;
+  const fb=document.getElementById('strategy-fb');
+  fb.className='feedback-box correct';
+  fb.textContent=`ممتاز يا ${studentName}! اخترت "${strategyName}" وهي خيار رائع! التطبيق هو مفتاح النجاح 🌟`;
+  fb.style.display='block';
+  score+=10; updateProgress(); playCorrect();
+  answerLog.push({q:'اختيار استراتيجية التذكر',a:strategyName,ok:true});
+  setTimeout(()=>unlockNext('slide8Next'),1500);
+}
+
+// ===================== TIPS =====================
+function revealTip(card){
+  // إيقاف الصوت وإغلاق كل البطاقات الأخرى
+  document.querySelectorAll('.tip-card').forEach(other => {
+    if(other !== card){
+      const ot = other.querySelector('.tip-text');
+      const op = other.querySelector('.tip-preview');
+      if(ot) ot.style.display = 'none';
+      if(op) op.style.display = '';
+      other.style.borderTopColor = '';
+      other.style.background = '';
+    }
+  });
+  stopAllTipAudios();
+
+  const t = card.querySelector('.tip-text');
+  const p = card.querySelector('.tip-preview');
+  const idx = card.getAttribute('data-tip');
+
+  if(t && p){
+    const isOpen = t.style.display === 'block';
+    if(isOpen){
+      // إغلاق إذا ضُغط مرة ثانية على نفس البطاقة
+      t.style.display = 'none';
+      p.style.display = '';
+      card.style.borderTopColor = '';
+      card.style.background = '';
+    } else {
+      t.style.display = 'block';
+      p.style.display = 'none';
+      card.style.borderTopColor = 'var(--accent)';
+      card.style.background = 'var(--primary-pale)';
+      if(idx !== null) playTipAudio(parseInt(idx));
+    }
+  }
+}
+
+// ===================== CERTIFICATE =====================
+function setupCert(){
+  document.getElementById('certName').textContent=studentName;
+  document.getElementById('finalName').textContent=studentName;
+  const level=score>=70?'ممتاز 🏆':score>=50?'جيد جداً 🌟':'جيد 👍';
+  const msgs=[
+    `أثبت ${studentName} أنه طالب متميز يسعى دائماً للمعرفة. واصل التألق! 🌟`,
+    `يُشهد لـ${studentName} بأنه أتقن مهارات التعلم الذكي وفهم أسرار الدماغ. 🧠`,
+    `برهن ${studentName} على قدرته الرائعة في التعلم والمثابرة. نفخر بك! 🏆`
+  ];
+  const msg=msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('certMessage').textContent=msg;
+  document.getElementById('certScore').textContent=`🏅 ${score} نقطة — ${level}`;
+  const now=new Date();
+  const ds=now.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('certDate').textContent=`تاريخ الإصدار: ${ds}`;
+  document.getElementById('final-msg').textContent=`أحسنت يا ${studentName}! حصلت على ${score} نقطة (${level}). أنت الآن تعرف أسرار التعلم الذكي! 🎉`;
+}
+
+// ===================== PRINT REPORT =====================
+function printReport(){
+  const now=new Date();
+  const ds=now.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
+  const level=score>=70?'ممتاز 🏆':score>=50?'جيد جداً 🌟':'جيد 👍';
+
+  document.getElementById('pr-date').textContent=ds;
+  document.getElementById('pr-name').textContent=studentName;
+  document.getElementById('pr-level').textContent=level;
+  document.getElementById('pr-score').textContent=score+' نقطة';
+  document.getElementById('pr-cert-name').textContent=studentName;
+  document.getElementById('pr-cert-score').textContent=score;
+
+  const reinforcements=[
+    `أثبت ${studentName} قدرته الرائعة على التعلم والمثابرة. واصل التميز! 🌟`,
+    `يُشهد لـ${studentName} بفهمه العميق لأسرار الدماغ والتعلم الذكي. 🧠`,
+    `${studentName} طالب متميز يسعى للمعرفة والتطور. نفخر بك! 🏆`
+  ];
+  document.getElementById('pr-cert-msg').textContent=reinforcements[Math.floor(Math.random()*reinforcements.length)];
+
+  // Answers
+  let html='';
+  if(answerLog.length===0){
+    html='<p style="color:#999;font-size:13px;">لا توجد إجابات مسجلة بعد.</p>';
+  } else {
+    answerLog.forEach((e,i)=>{
+      html+=`<div class="pr-answer-row">
+        <span style="font-weight:700;color:#666;min-width:20px;">${i+1}.</span>
+        <span class="pr-answer-q">${e.q}</span>
+        <span style="margin:0 6px;">←</span>
+        <span class="pr-answer-a ${e.ok?'pr-correct':'pr-wrong'}">${e.a}</span>
+        <span style="margin-right:4px;">${e.ok?'✅':'❌'}</span>
+      </div>`;
+    });
+  }
+  document.getElementById('pr-answers').innerHTML=html;
+
+  // Strategy
+  document.getElementById('pr-strategy').innerHTML=strategyName
+    ? `<strong>الاستراتيجية المختارة:</strong> ${strategyName}<br><strong>التطبيق:</strong> ${strategyApply||'—'}`
+    : 'لم يتم اختيار استراتيجية بعد.';
+
+  // Show and print
+  document.getElementById('printReport').style.display='block';
+  setTimeout(()=>{ window.print(); setTimeout(()=>{ document.getElementById('printReport').style.display='none'; },500); },200);
+}
+
+// ===================== CONFETTI =====================
+function launchConfetti(){
+  const c=document.getElementById('confettiEl');
+  const cols=['#1a7a4a','#2980b9','#f39c12','#e74c3c','#9b59b6','#f9ca24'];
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div'); p.className='confetti-piece';
+      p.style.left=Math.random()*100+'vw';
+      p.style.background=cols[Math.floor(Math.random()*cols.length)];
+      p.style.width=(Math.random()*10+5)+'px'; p.style.height=(Math.random()*10+5)+'px';
+      p.style.animationDuration=(Math.random()*2+2)+'s';
+      p.style.animationDelay=Math.random()*0.5+'s';
+      c.appendChild(p); setTimeout(()=>p.remove(),4000);
+    },i*50);
+  }
+  playCorrect();
+}
+
+// ===================== RESTART =====================
+function restartLesson(){
+  currentSlide=1; score=0; studentName=''; storyPlaying=false;
+  answerLog.length=0; strategyName=''; strategyApply='';
+  Object.keys(locked).forEach(k=>locked[k]=true);
+  ['slide3Next','slide4Next','slide6Next','slide7Next','slide8Next'].forEach(id=>{
+    const btn=document.getElementById(id);
+    if(btn){ btn.classList.add('btn-locked'); btn.onclick=()=>handleLocked(id); }
+  });
+  document.querySelectorAll('.mcq-option').forEach(o=>{ o.disabled=false; o.classList.remove('correct','wrong'); });
+  document.querySelectorAll('.tf-btn').forEach(b=>{ b.disabled=false; b.classList.remove('correct','wrong'); });
+  document.querySelectorAll('.feedback-box').forEach(fb=>{ fb.style.display='none'; fb.className='feedback-box'; });
+  document.getElementById('memPhase1').classList.remove('hidden');
+  document.getElementById('memPhase2').classList.add('hidden');
+  document.getElementById('memPhase3').classList.add('hidden');
+  document.getElementById('memAnswer').value='';
+  document.getElementById('wg1').classList.remove('hidden');
+  document.getElementById('wg2').classList.add('hidden');
+  document.getElementById('wg3').classList.add('hidden');
+  document.getElementById('strategyApply').classList.add('hidden');
+  document.getElementById('strategyText').value='';
+  document.querySelectorAll('.strategy-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('q4_2_section').classList.add('hidden');
+  document.getElementById('s5q2_wrap').classList.add('hidden');
+  document.getElementById('studentName').value='';
+  document.querySelectorAll('.tip-card').forEach(card=>{
+    const t=card.querySelector('.tip-text'), p=card.querySelector('.tip-preview');
+    if(t) t.style.display='none'; if(p) p.style.display=''; card.style.borderTopColor='';
+  });
+  const ra=document.getElementById('readAloudBtn');
+  if(ra){ ra.innerHTML='🔊 تشغيل القراءة الصوتية'; ra.classList.remove('playing'); }
+  const sa = document.getElementById('storyAudio');
+  if(sa){ sa.pause(); sa.style.display='none'; }
+  const raBtn = document.getElementById('readAloudBtn');
+  if(raBtn){ raBtn.style.display=''; }
+  showSlide(1);
+}
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
